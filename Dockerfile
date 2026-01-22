@@ -42,7 +42,7 @@ ONION_ADDR=\$(cat /var/lib/tor/monero_service/hostname)
 echo "Tor is up! Onion Address: \$ONION_ADDR"
 
 chmod +x ./monero-bin/monerod
-
+echo Log level:  \${LOG_LEVEL:-4}
 exec ./monero-bin/monerod \\
   --p2p-bind-ip 127.0.0.1 \\
   --no-igd \\
@@ -51,8 +51,8 @@ exec ./monero-bin/monerod \\
   --bootstrap-daemon-proxy 127.0.0.1:9050 \\
   --anonymous-inbound "\$ONION_ADDR:18089,127.0.0.1:18089,25" \\
   --tx-proxy tor,127.0.0.1:9050,16 \\
-  --non-interactive \\
-  --log-level 1
+  --non-interactive
+  --log-level \${LOG_LEVEL:-4}
 EOF
 RUN chmod +x /usr/local/bin/entrypoint.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
